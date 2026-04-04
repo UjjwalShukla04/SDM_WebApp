@@ -1,571 +1,1934 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDM Innovation Pvt Ltd</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --navy: #0a1628; --deep: #0d1f3c; --gold: #c9a84c; --gold-light: #e8c97a;
-    --white: #f8f5ef; --gray: #8a9bb5; --card-bg: rgba(13,31,60,0.85);
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 0; opacity: 0.4;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; width: 100%; z-index: 1000;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 60px;
-    background: rgba(10,22,40,0.98);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,168,76,0.12);
-  }
-  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: var(--gold); text-decoration: none; }
-  .nav-logo span { color: var(--white); }
-  .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { color: var(--gray); text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; transition: color 0.3s; }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 9px 22px; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; transition: all 0.3s; }
-  .nav-cta:hover { background: var(--gold); color: var(--navy); }
-
-  /* HERO */
-  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 140px 60px 80px; position: relative; overflow: hidden; }
-  .hero-grid-lines { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 80px 80px; }
-  .hero-orb { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%); right: -100px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(201,168,76,0.3); padding: 8px 18px; margin-bottom: 32px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,0.06); animation: fadeUp 0.8s ease both; }
-  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
-  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 6.5vw, 90px); font-weight: 300; line-height: 1.05; max-width: 780px; animation: fadeUp 0.9s 0.1s ease both; }
-  .hero h1 em { font-style: italic; color: var(--gold); }
-  .hero-sub { margin-top: 28px; font-size: 16px; color: var(--gray); max-width: 520px; line-height: 1.75; font-weight: 300; animation: fadeUp 1s 0.2s ease both; }
-  .hero-actions { display: flex; gap: 16px; margin-top: 48px; animation: fadeUp 1s 0.3s ease both; }
-  .btn-primary { background: var(--gold); color: var(--navy); padding: 15px 38px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-  .btn-outline { background: transparent; color: var(--white); padding: 15px 38px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
-  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-  .hero-stats { display: flex; gap: 60px; margin-top: 70px; animation: fadeUp 1s 0.4s ease both; padding-top: 40px; border-top: 1px solid rgba(201,168,76,0.15); }
-  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--gold); letter-spacing: 2px; }
-  .stat-label { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
-
-  /* MARQUEE */
-  .marquee-bar { background: var(--gold); padding: 13px 0; overflow: hidden; white-space: nowrap; }
-  .marquee-inner { display: inline-flex; animation: marquee 20s linear infinite; }
-  .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 3px; color: var(--navy); margin-right: 60px; }
-  .marquee-dot { color: var(--navy); opacity: 0.5; margin-right: 60px; font-size: 8px; }
-  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-  /* SECTIONS */
-  section { padding: 90px 60px; position: relative; }
-  .section-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
-  .section-tag::before { content:''; width:30px; height:1px; background:var(--gold); }
-  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.5vw, 58px); font-weight: 300; line-height: 1.1; max-width: 680px; }
-  .section-title em { font-style: italic; color: var(--gold); }
-
-  /* TENDERS */
-  .tenders-section { background: var(--deep); }
-  .tenders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 60px; }
-  .tender-card { background: rgba(10,22,40,0.8); padding: 44px 38px; border: 1px solid rgba(201,168,76,0.08); position: relative; overflow: hidden; cursor: pointer; transition: all 0.4s; }
-  .tender-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.4s; }
-  .tender-card:hover::before { height: 100%; }
-  .tender-card:hover { background: rgba(201,168,76,0.05); transform: translateX(4px); }
-  .tender-abbr { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(201,168,76,0.15); letter-spacing: 4px; transition: color 0.4s; line-height: 1; }
-  .tender-card:hover .tender-abbr { color: rgba(201,168,76,0.4); }
-  .tender-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-top: 12px; color: var(--white); }
-  .tender-desc { font-size: 13px; color: var(--gray); margin-top: 10px; line-height: 1.65; }
-  .tender-tag { display: inline-block; margin-top: 18px; padding: 5px 14px; border: 1px solid rgba(201,168,76,0.3); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
-
-  /* SERVICES */
-  .services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; align-items: center; }
-  .services-visual { position: relative; height: 480px; }
-  .services-circle { position: absolute; border-radius: 50%; border: 1px solid rgba(201,168,76,0.2); }
-  .circle-1 { width: 380px; height: 380px; top: 50px; left: 50px; animation: rotate 30s linear infinite; }
-  .circle-2 { width: 280px; height: 280px; top: 100px; left: 100px; animation: rotate 20s linear infinite reverse; }
-  .circle-3 { width: 190px; height: 190px; top: 145px; left: 145px; animation: rotate 10s linear infinite; }
-  @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-  .circle-center { position: absolute; width: 110px; height: 110px; top: 185px; left: 185px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--navy); text-align: center; line-height: 1.3; box-shadow: 0 0 60px rgba(201,168,76,0.3); }
-  .orbit-dot { position: absolute; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 12px var(--gold); }
-  .service-list { display: flex; flex-direction: column; gap: 4px; }
-  .service-item { padding: 26px 30px; border: 1px solid rgba(201,168,76,0.08); background: rgba(13,31,60,0.5); display: flex; align-items: flex-start; gap: 18px; transition: all 0.3s; cursor: pointer; }
-  .service-item:hover { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.04); }
-  .service-icon { font-size: 26px; flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(201,168,76,0.1); border-radius: 4px; }
-  .service-title { font-size: 16px; font-weight: 600; color: var(--white); }
-  .service-desc { font-size: 13px; color: var(--gray); margin-top: 5px; line-height: 1.6; }
-
-  /* GALLERY */
-  .gallery-section { background: var(--deep); }
-  .gallery-tabs { display: flex; gap: 4px; margin-top: 48px; margin-bottom: 32px; }
-  .gallery-tab { padding: 10px 24px; background: transparent; border: 1px solid rgba(201,168,76,0.2); color: var(--gray); font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
-  .gallery-tab.active, .gallery-tab:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 600; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-  .gallery-item { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 4/3; }
-  .gallery-item.wide { grid-column: span 2; }
-  .gallery-item .gallery-bg { width: 100%; height: 100%; transition: transform 0.5s; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
-  .gallery-item:hover .gallery-bg { transform: scale(1.06); }
-  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(10,22,40,0.9) 100%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 20px; }
-  .gallery-item:hover .gallery-overlay { opacity: 1; }
-  .gallery-caption { font-size: 13px; font-weight: 600; color: var(--white); letter-spacing: 0.5px; }
-  .gallery-cat { font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
-  .gallery-emoji { font-size: 52px; }
-  .gallery-label { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; color: rgba(255,255,255,0.4); text-align: center; }
-
-  /* EVENT COLORS */
-  .ev-1 { background: linear-gradient(135deg, #1a0a3d 0%, #2d1260 100%); }
-  .ev-2 { background: linear-gradient(135deg, #0a1a2e 0%, #0d2d4a 100%); }
-  .ev-3 { background: linear-gradient(135deg, #1a0f00 0%, #3d2200 100%); }
-  .ev-4 { background: linear-gradient(135deg, #001a1a 0%, #003d3d 100%); }
-  .ev-5 { background: linear-gradient(135deg, #1a1a00 0%, #3d3d00 100%); }
-  .ev-6 { background: linear-gradient(135deg, #1a000f 0%, #3d0020 100%); }
-
-  /* CLIENTS */
-  .clients-section { text-align: center; }
-  .client-logos { display: flex; justify-content: center; align-items: center; gap: 0; flex-wrap: wrap; margin-top: 60px; }
-  .client-logo { padding: 30px 44px; border: 1px solid rgba(201,168,76,0.08); font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px; color: rgba(248,245,239,0.25); transition: all 0.3s; cursor: pointer; }
-  .client-logo:hover { color: var(--gold); background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.3); }
-  .cl-sub { font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: 1.5px; display: block; margin-top: 4px; }
-
-  /* WHY US */
-  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
-  .why-card { padding: 44px 32px; background: rgba(13,31,60,0.5); border: 1px solid rgba(201,168,76,0.08); transition: all 0.4s; position: relative; overflow: hidden; }
-  .why-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.4s; }
-  .why-card:hover::after { width: 100%; }
-  .why-card:hover { background: rgba(201,168,76,0.04); }
-  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: rgba(201,168,76,0.1); line-height: 1; margin-bottom: 14px; }
-  .why-title { font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
-  .why-text { font-size: 13px; color: var(--gray); line-height: 1.75; }
-
-  /* CONTACT */
-  .contact-section { background: linear-gradient(135deg, var(--deep) 0%, rgba(10,22,40,1) 100%); position: relative; }
-  .contact-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%); pointer-events: none; }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; margin-top: 60px; }
-  .contact-info { display: flex; flex-direction: column; gap: 28px; }
-  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
-  .contact-icon { width: 44px; height: 44px; border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; color: var(--gold); }
-  .contact-label { font-size: 11px; color: var(--gray); letter-spacing: 1.5px; text-transform: uppercase; }
-  .contact-value { font-size: 15px; color: var(--white); margin-top: 4px; }
-  .contact-value a { color: var(--white); text-decoration: none; transition: color 0.3s; }
-  .contact-value a:hover { color: var(--gold); }
-
-  /* MAP */
-  .map-wrapper { margin-top: 28px; border: 1px solid rgba(201,168,76,0.2); overflow: hidden; position: relative; }
-  .map-wrapper::before { content: 'WEST DELHI LOCATION'; position: absolute; top: 12px; left: 12px; z-index: 10; background: var(--gold); color: var(--navy); font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 2px; padding: 4px 12px; }
-  .map-wrapper iframe { display: block; width: 100%; height: 220px; border: none; filter: invert(90%) hue-rotate(180deg) saturate(0.5); }
-
-  /* FORM */
-  .contact-form { display: flex; flex-direction: column; gap: 14px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .form-field { display: flex; flex-direction: column; gap: 6px; }
-  .form-field label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); }
-  .form-field input, .form-field textarea, .form-field select { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); color: var(--white); padding: 13px 16px; font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.3s; resize: none; }
-  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--gold); }
-  .form-field select option { background: var(--deep); }
-  .form-submit { background: var(--gold); color: var(--navy); padding: 15px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; margin-top: 6px; }
-  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-  /* FOOTER */
-  footer { background: rgba(5,12,25,1); padding: 50px 60px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: var(--gold); }
-  .footer-logo span { color: var(--white); }
-  .footer-tagline { font-size: 11px; color: var(--gray); margin-top: 4px; letter-spacing: 1px; }
-  .footer-links { display: flex; gap: 28px; }
-  .footer-links a { color: var(--gray); text-decoration: none; font-size: 12px; transition: color 0.3s; }
-  .footer-links a:hover { color: var(--gold); }
-  .footer-copy { font-size: 11px; color: rgba(138,155,181,0.5); }
-
-  /* WHATSAPP BUTTON */
-  .wa-btn {
-    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
-    width: 60px; height: 60px; border-radius: 50%;
-    background: #25D366;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 24px rgba(37,211,102,0.5);
-    cursor: pointer; text-decoration: none;
-    transition: all 0.3s;
-    animation: waBounce 2s ease infinite;
-  }
-  .wa-btn:hover { transform: scale(1.12); box-shadow: 0 8px 32px rgba(37,211,102,0.7); }
-  .wa-btn svg { width: 32px; height: 32px; fill: white; }
-  .wa-tooltip { position: absolute; right: 70px; background: var(--deep); color: var(--white); padding: 8px 14px; border-radius: 4px; font-size: 13px; white-space: nowrap; border: 1px solid rgba(201,168,76,0.3); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-  .wa-tooltip::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right: none; border-left-color: rgba(201,168,76,0.3); }
-  .wa-btn:hover .wa-tooltip { opacity: 1; }
-  @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-
-  /* SCROLL REVEAL */
-  .reveal { opacity: 0; transform: translateY(32px); transition: all 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-</style>
-</head>
-<body>
-
-<!-- WHATSAPP FLOATING BUTTON -->
-<a class="wa-btn" href="https://wa.me/918700996353?text=Hello%20SDM%20Innovation%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener">
-  <div class="wa-tooltip">Chat with us on WhatsApp</div>
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-</a>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">SDM <span>INNOVATION</span></a>
-  <ul class="nav-links">
-    <li><a href="#tenders">Tenders</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#gallery">Events</a></li>
-    <li><a href="#clients">Clients</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-grid-lines"></div>
-  <div class="hero-orb"></div>
-  <div class="hero-badge">Trusted Government Tender Partner · West Delhi</div>
-  <h1>Where <em>Innovation</em><br>Meets Government<br>Excellence</h1>
-  <p class="hero-sub">SDM Innovation Pvt Ltd — your strategic partner for government tenders, corporate branding, and high-impact event management across India.</p>
-  <div class="hero-actions">
-    <button class="btn-primary" onclick="document.getElementById('tenders').scrollIntoView({behavior:'smooth'})">Explore Our Work</button>
-    <button class="btn-outline" onclick="window.open('https://wa.me/918700996353','_blank')">WhatsApp Us</button>
-  </div>
-  <div class="hero-stats">
-    <div><div class="stat-num">50+</div><div class="stat-label">Tenders Managed</div></div>
-    <div><div class="stat-num">4+</div><div class="stat-label">Govt. Bodies Served</div></div>
-    <div><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
-    <div><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-bar">
-  <div class="marquee-inner">
-    <span class="marquee-item">IOCL</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">NCDC</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">WDRA</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">CDAC</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">GOVERNMENT TENDERS</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">BRANDING</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">EVENT MANAGEMENT</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">IOCL</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">NCDC</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">WDRA</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">CDAC</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">GOVERNMENT TENDERS</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">BRANDING</span><span class="marquee-dot">◆</span>
-    <span class="marquee-item">EVENT MANAGEMENT</span><span class="marquee-dot">◆</span>
-  </div>
-</div>
-
-<!-- TENDERS -->
-<section class="tenders-section" id="tenders">
-  <div class="section-tag reveal">Government Tender Portfolio</div>
-  <h2 class="section-title reveal">Navigating <em>Government</em><br>Procurement with Precision</h2>
-  <div class="tenders-grid reveal">
-    <div class="tender-card">
-      <div class="tender-abbr">IOCL</div>
-      <div class="tender-name">Indian Oil Corporation Ltd</div>
-      <div class="tender-desc">Comprehensive tender management for India's largest commercial enterprise — from documentation to delivery. We handle procurement, compliance, and execution end-to-end.</div>
-      <span class="tender-tag">Petroleum & Energy</span>
-    </div>
-    <div class="tender-card">
-      <div class="tender-abbr">NCDC</div>
-      <div class="tender-name">National Cooperative Development Corporation</div>
-      <div class="tender-desc">Strategic partnership for NCDC tenders focused on cooperative development, infrastructure, and rural upliftment projects across India.</div>
-      <span class="tender-tag">Cooperative Development</span>
-    </div>
-    <div class="tender-card">
-      <div class="tender-abbr">WDRA</div>
-      <div class="tender-name">Warehousing Development & Regulatory Authority</div>
-      <div class="tender-desc">Specialized tender expertise for India's warehousing sector regulator — ensuring compliant, efficient, and impactful project execution.</div>
-      <span class="tender-tag">Warehousing & Logistics</span>
-    </div>
-    <div class="tender-card">
-      <div class="tender-abbr">CDAC</div>
-      <div class="tender-name">Centre for Development of Advanced Computing</div>
-      <div class="tender-desc">Technology-driven tender solutions for India's premier R&D organization in advanced computing, digital services, and IT infrastructure.</div>
-      <span class="tender-tag">Technology & Computing</span>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-tag reveal">What We Do</div>
-  <h2 class="section-title reveal">Full-Spectrum <em>Services</em><br>for Your Growth</h2>
-  <div class="services-layout">
-    <div class="services-visual reveal">
-      <div class="services-circle circle-1"><div class="orbit-dot" style="top:-5px;left:50%;margin-left:-5px;"></div></div>
-      <div class="services-circle circle-2"><div class="orbit-dot" style="bottom:-5px;left:50%;margin-left:-5px;"></div></div>
-      <div class="services-circle circle-3"><div class="orbit-dot" style="top:50%;margin-top:-5px;right:-5px;"></div></div>
-      <div class="circle-center">SDM<br>INNOVATION</div>
-    </div>
-    <div class="service-list reveal">
-      <div class="service-item"><div class="service-icon">📋</div><div><div class="service-title">Government Tender Management</div><div class="service-desc">End-to-end handling — bid preparation, documentation, compliance, and submission across central & state PSUs.</div></div></div>
-      <div class="service-item"><div class="service-icon">🎨</div><div><div class="service-title">Corporate Branding</div><div class="service-desc">Brand identity, visual design, print materials, signage, and digital presence that positions your organization powerfully.</div></div></div>
-      <div class="service-item"><div class="service-icon">🎪</div><div><div class="service-title">Event Management</div><div class="service-desc">Flawless execution of corporate events, government functions, conferences, exhibitions, and award ceremonies.</div></div></div>
-      <div class="service-item"><div class="service-icon">📊</div><div><div class="service-title">Procurement Consulting</div><div class="service-desc">Expert advisory on GeM portal, GFR compliance, tender strategy, and public procurement regulations.</div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- EVENT GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="section-tag reveal">Our Work</div>
-  <h2 class="section-title reveal">Events & <em>Branding</em><br>Showcase</h2>
-
-  <div class="gallery-tabs reveal">
-    <button class="gallery-tab active" onclick="filterGallery('all',this)">All Events</button>
-    <button class="gallery-tab" onclick="filterGallery('corporate',this)">Corporate</button>
-    <button class="gallery-tab" onclick="filterGallery('government',this)">Government</button>
-    <button class="gallery-tab" onclick="filterGallery('branding',this)">Branding</button>
-    <button class="gallery-tab" onclick="filterGallery('exhibition',this)">Exhibition</button>
-  </div>
-
-  <div class="gallery-grid reveal" id="galleryGrid">
-    <div class="gallery-item wide" data-cat="government">
-      <div class="gallery-bg ev-1">
-        <div class="gallery-emoji">🏛️</div>
-        <div class="gallery-label">IOCL Annual Summit</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Government · 2024</div><div class="gallery-caption">IOCL Annual Stakeholder Summit, New Delhi</div></div>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="branding">
-      <div class="gallery-bg ev-2">
-        <div class="gallery-emoji">🎨</div>
-        <div class="gallery-label">Brand Launch</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Branding · 2024</div><div class="gallery-caption">CDAC Corporate Identity Refresh</div></div>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="corporate">
-      <div class="gallery-bg ev-3">
-        <div class="gallery-emoji">🤝</div>
-        <div class="gallery-label">Corporate Meet</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Corporate · 2024</div><div class="gallery-caption">NCDC Leadership Conclave</div></div>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="exhibition">
-      <div class="gallery-bg ev-4">
-        <div class="gallery-emoji">🏢</div>
-        <div class="gallery-label">Expo Stall</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Exhibition · 2023</div><div class="gallery-caption">India Warehouse Expo Stall Design</div></div>
-      </div>
-    </div>
-    <div class="gallery-item wide" data-cat="government">
-      <div class="gallery-bg ev-5">
-        <div class="gallery-emoji">🎤</div>
-        <div class="gallery-label">WDRA Conference</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Government · 2023</div><div class="gallery-caption">WDRA National Awareness Conference</div></div>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="branding">
-      <div class="gallery-bg ev-6">
-        <div class="gallery-emoji">🖼️</div>
-        <div class="gallery-label">Print Campaign</div>
-      </div>
-      <div class="gallery-overlay">
-        <div><div class="gallery-cat">Branding · 2023</div><div class="gallery-caption">360° Print & Outdoor Campaign</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTS -->
-<section class="clients-section" id="clients">
-  <div class="section-tag reveal" style="justify-content:center">Trusted By</div>
-  <h2 class="section-title reveal" style="margin:0 auto">Our <em>Government</em> Partners</h2>
-  <div class="client-logos reveal">
-    <div class="client-logo">IOCL<span class="cl-sub">Indian Oil Corporation</span></div>
-    <div class="client-logo">NCDC<span class="cl-sub">Natl Cooperative Dev Corp</span></div>
-    <div class="client-logo">WDRA<span class="cl-sub">Warehousing Dev & Reg Auth</span></div>
-    <div class="client-logo">CDAC<span class="cl-sub">Centre for Adv Computing</span></div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section id="why-us" style="background:var(--deep)">
-  <div class="section-tag reveal">Our Advantage</div>
-  <h2 class="section-title reveal">Why Choose<br><em>SDM Innovation</em></h2>
-  <div class="why-grid reveal">
-    <div class="why-card"><div class="why-num">01</div><div class="why-title">Deep Government Expertise</div><div class="why-text">Years of specialized experience navigating the complex landscape of government procurement, compliance frameworks, and public sector operations.</div></div>
-    <div class="why-card"><div class="why-num">02</div><div class="why-title">End-to-End Execution</div><div class="why-text">From initial tender identification to final delivery, we manage the entire lifecycle — so you can focus on your core business.</div></div>
-    <div class="why-card"><div class="why-num">03</div><div class="why-title">Proven Track Record</div><div class="why-text">Successfully executed tenders for IOCL, NCDC, WDRA, and CDAC with consistent quality and reliability.</div></div>
-    <div class="why-card"><div class="why-num">04</div><div class="why-title">Integrated Service Model</div><div class="why-text">Unique capability combining tender management with branding and events — delivering cohesive results under one roof.</div></div>
-    <div class="why-card"><div class="why-num">05</div><div class="why-title">Transparent Operations</div><div class="why-text">Complete transparency at every stage. Regular reporting, clear communication, and zero hidden processes.</div></div>
-    <div class="why-card"><div class="why-num">06</div><div class="why-title">Pan-India Reach</div><div class="why-text">Operational presence and network across India, enabling us to serve government clients in any state or territory.</div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="section-tag reveal">Get In Touch</div>
-  <h2 class="section-title reveal">Let's Build Something<br><em>Extraordinary</em></h2>
-
-  <div class="contact-grid reveal">
-    <div>
-      <div class="contact-info">
-        <p style="color:var(--gray);font-size:14px;line-height:1.8;max-width:400px;">Whether you have a government tender requirement, need powerful branding, or want to execute a world-class event — we're ready to partner with you.</p>
-        <div class="contact-item">
-          <div class="contact-icon">📍</div>
-          <div><div class="contact-label">Office Location</div><div class="contact-value">West Delhi, Delhi, India</div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">📧</div>
-          <div><div class="contact-label">Email Us</div><div class="contact-value"><a href="mailto:sdminnovate786@gmail.com">sdminnovate786@gmail.com</a></div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">📞</div>
-          <div><div class="contact-label">Call Us</div><div class="contact-value"><a href="tel:+918700996353">+91 87009 96353</a></div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">💬</div>
-          <div><div class="contact-label">WhatsApp</div><div class="contact-value"><a href="https://wa.me/918700996353" target="_blank">+91 87009 96353</a></div></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">🕐</div>
-          <div><div class="contact-label">Working Hours</div><div class="contact-value">Mon – Sat, 9:00 AM – 6:00 PM</div></div>
-        </div>
-      </div>
-
-      <!-- GOOGLE MAP -->
-      <div class="map-wrapper" style="margin-top:32px;">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112086.71769615546!2d76.97152584863282!3d28.6449738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d053a53333333%3A0x4a8b82fde7e1e4d1!2sWest%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-    </div>
-
-    <div class="contact-form">
-      <div class="form-row">
-        <div class="form-field"><label>Your Name</label><input type="text" placeholder="Full Name" id="fname"></div>
-        <div class="form-field"><label>Organization</label><input type="text" placeholder="Company / Dept." id="forg"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-field"><label>Email</label><input type="email" placeholder="you@example.com" id="femail"></div>
-        <div class="form-field"><label>Phone</label><input type="tel" placeholder="+91 00000 00000" id="fphone"></div>
-      </div>
-      <div class="form-field">
-        <label>Service Required</label>
-        <select id="fservice">
-          <option value="">Select a service...</option>
-          <option>Government Tender Management</option>
-          <option>IOCL Tender</option>
-          <option>NCDC Tender</option>
-          <option>WDRA Tender</option>
-          <option>CDAC Tender</option>
-          <option>Corporate Branding</option>
-          <option>Event Management</option>
-          <option>Procurement Consulting</option>
-        </select>
-      </div>
-      <div class="form-field"><label>Message</label><textarea rows="5" placeholder="Tell us about your requirement..." id="fmsg"></textarea></div>
-      <button class="form-submit" onclick="submitForm()">Send Enquiry →</button>
-      <div id="formMsg" style="display:none;padding:14px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);color:#25D366;font-size:13px;text-align:center;letter-spacing:1px;">
-        ✅ THANK YOU! We'll contact you within 24 hours.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div>
-    <div class="footer-logo">SDM <span>INNOVATION</span></div>
-    <div class="footer-tagline">Empowering Excellence. Delivering Results.</div>
-  </div>
-  <div class="footer-links">
-    <a href="#home">Home</a>
-    <a href="#tenders">Tenders</a>
-    <a href="#services">Services</a>
-    <a href="#gallery">Events</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="footer-copy">© 2026 SDM Innovation Pvt Ltd · West Delhi · All rights reserved.</div>
-</footer>
-
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => observer.observe(el));
-
-  // Nav scroll
-  window.addEventListener('scroll', () => {
-    document.querySelector('nav').style.borderBottomColor = window.scrollY > 80 ? 'rgba(201,168,76,0.2)' : 'rgba(201,168,76,0.12)';
-  });
-
-  // Counter animation
-  function animateCounters() {
-    document.querySelectorAll('.stat-num').forEach(el => {
-      const raw = el.textContent;
-      const target = parseInt(raw);
-      if (isNaN(target)) return;
-      const suffix = raw.replace(/[0-9]/g,'');
-      let count = 0;
-      const step = target / 40;
-      const interval = setInterval(() => {
-        count = Math.min(count + step, target);
-        el.textContent = Math.floor(count) + suffix;
-        if (count >= target) clearInterval(interval);
-      }, 40);
-    });
-  }
-  const statsObs = new IntersectionObserver(e => { if(e[0].isIntersecting){animateCounters();statsObs.disconnect();} }, {threshold:0.5});
-  statsObs.observe(document.querySelector('.hero-stats'));
-
-  // Gallery filter
-  function filterGallery(cat, btn) {
-    document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      if (cat === 'all' || item.dataset.cat === cat) {
-        item.style.display = '';
-        item.style.animation = 'fadeUp 0.4s ease both';
-      } else {
-        item.style.display = 'none';
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDM Innovation Pvt Ltd</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-    });
-  }
+      :root {
+        --navy: #0a1628;
+        --deep: #0d1f3c;
+        --gold: #c9a84c;
+        --gold-light: #e8c97a;
+        --white: #f8f5ef;
+        --gray: #8a9bb5;
+        --card-bg: rgba(13, 31, 60, 0.85);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--navy);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
 
-  // Form submit
-  function submitForm() {
-    const name = document.getElementById('fname').value.trim();
-    const email = document.getElementById('femail').value.trim();
-    const service = document.getElementById('fservice').value;
-    const msg = document.getElementById('fmsg').value.trim();
-    if (!name || !email) { alert('Please fill in your name and email.'); return; }
-    // Build WhatsApp message
-    const waMsg = encodeURIComponent(`Hello SDM Innovation!\n\nName: ${name}\nService: ${service||'General Enquiry'}\nMessage: ${msg}`);
-    window.open(`https://wa.me/918700996353?text=${waMsg}`, '_blank');
-    document.getElementById('formMsg').style.display = 'block';
-    document.getElementById('fname').value=''; document.getElementById('forg').value='';
-    document.getElementById('femail').value=''; document.getElementById('fphone').value='';
-    document.getElementById('fservice').value=''; document.getElementById('fmsg').value='';
-  }
-</script>
-</body>
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 60px;
+        background: rgba(10, 22, 40, 0.98);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--white);
+      }
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--gray);
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-cta {
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        padding: 9px 22px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s;
+      }
+      .nav-cta:hover {
+        background: var(--gold);
+        color: var(--navy);
+      }
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(201, 168, 76, 0.35);
+        color: var(--gold);
+        width: 44px;
+        height: 40px;
+        padding: 0;
+        border-radius: 4px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--gold);
+        margin: 3px 0;
+        transition:
+          transform 0.3s,
+          opacity 0.3s;
+      }
+      nav.open .nav-toggle span:nth-child(1) {
+        transform: translateY(5px) rotate(45deg);
+      }
+      nav.open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+      }
+      nav.open .nav-toggle span:nth-child(3) {
+        transform: translateY(-5px) rotate(-45deg);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 140px 60px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid-lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+      .hero-orb {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(201, 168, 76, 0.12) 0%,
+          transparent 70%
+        );
+        right: -100px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        padding: 8px 18px;
+        margin-bottom: 32px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: rgba(201, 168, 76, 0.06);
+        animation: fadeUp 0.8s ease both;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.5);
+        }
+      }
+      .hero h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(48px, 6.5vw, 90px);
+        font-weight: 300;
+        line-height: 1.05;
+        max-width: 780px;
+        animation: fadeUp 0.9s 0.1s ease both;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hero-sub {
+        margin-top: 28px;
+        font-size: 16px;
+        color: var(--gray);
+        max-width: 520px;
+        line-height: 1.75;
+        font-weight: 300;
+        animation: fadeUp 1s 0.2s ease both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 48px;
+        animation: fadeUp 1s 0.3s ease both;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 15px 38px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        clip-path: polygon(
+          0 0,
+          calc(100% - 12px) 0,
+          100% 12px,
+          100% 100%,
+          12px 100%,
+          0 calc(100% - 12px)
+        );
+      }
+      .btn-primary:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        padding: 15px 38px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 60px;
+        margin-top: 70px;
+        animation: fadeUp 1s 0.4s ease both;
+        padding-top: 40px;
+        border-top: 1px solid rgba(201, 168, 76, 0.15);
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 44px;
+        color: var(--gold);
+        letter-spacing: 2px;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 4px;
+      }
+
+      /* MARQUEE */
+      .marquee-bar {
+        background: var(--gold);
+        padding: 13px 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .marquee-inner {
+        display: inline-flex;
+        animation: marquee 20s linear infinite;
+      }
+      .marquee-item {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: var(--navy);
+        margin-right: 60px;
+      }
+      .marquee-dot {
+        color: var(--navy);
+        opacity: 0.5;
+        margin-right: 60px;
+        font-size: 8px;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 90px 60px;
+        position: relative;
+      }
+      .section-tag {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-tag::before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(34px, 4.5vw, 58px);
+        font-weight: 300;
+        line-height: 1.1;
+        max-width: 680px;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      /* TENDERS */
+      .tenders-section {
+        background: var(--deep);
+      }
+      .tenders-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2px;
+        margin-top: 60px;
+      }
+      .tender-card {
+        background: rgba(10, 22, 40, 0.8);
+        padding: 44px 38px;
+        border: 1px solid rgba(201, 168, 76, 0.08);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.4s;
+      }
+      .tender-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 0;
+        background: var(--gold);
+        transition: height 0.4s;
+      }
+      .tender-card:hover::before {
+        height: 100%;
+      }
+      .tender-card:hover {
+        background: rgba(201, 168, 76, 0.05);
+        transform: translateX(4px);
+      }
+      .tender-abbr {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 48px;
+        color: rgba(201, 168, 76, 0.15);
+        letter-spacing: 4px;
+        transition: color 0.4s;
+        line-height: 1;
+      }
+      .tender-card:hover .tender-abbr {
+        color: rgba(201, 168, 76, 0.4);
+      }
+      .tender-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 600;
+        margin-top: 12px;
+        color: var(--white);
+      }
+      .tender-desc {
+        font-size: 13px;
+        color: var(--gray);
+        margin-top: 10px;
+        line-height: 1.65;
+      }
+      .tender-tag {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 5px 14px;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      /* SERVICES */
+      .services-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-top: 60px;
+        align-items: center;
+      }
+      .services-visual {
+        position: relative;
+        height: 480px;
+      }
+      .services-circle {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(201, 168, 76, 0.2);
+      }
+      .circle-1 {
+        width: 380px;
+        height: 380px;
+        top: 50px;
+        left: 50px;
+        animation: rotate 30s linear infinite;
+      }
+      .circle-2 {
+        width: 280px;
+        height: 280px;
+        top: 100px;
+        left: 100px;
+        animation: rotate 20s linear infinite reverse;
+      }
+      .circle-3 {
+        width: 190px;
+        height: 190px;
+        top: 145px;
+        left: 145px;
+        animation: rotate 10s linear infinite;
+      }
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .circle-center {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        top: 185px;
+        left: 185px;
+        background: var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: var(--navy);
+        text-align: center;
+        line-height: 1.3;
+        box-shadow: 0 0 60px rgba(201, 168, 76, 0.3);
+      }
+      .orbit-dot {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: var(--gold);
+        border-radius: 50%;
+        box-shadow: 0 0 12px var(--gold);
+      }
+      .service-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .service-item {
+        padding: 26px 30px;
+        border: 1px solid rgba(201, 168, 76, 0.08);
+        background: rgba(13, 31, 60, 0.5);
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .service-item:hover {
+        border-color: rgba(201, 168, 76, 0.35);
+        background: rgba(201, 168, 76, 0.04);
+      }
+      .service-icon {
+        font-size: 26px;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(201, 168, 76, 0.1);
+        border-radius: 4px;
+      }
+      .service-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--white);
+      }
+      .service-desc {
+        font-size: 13px;
+        color: var(--gray);
+        margin-top: 5px;
+        line-height: 1.6;
+      }
+
+      /* GALLERY */
+      .gallery-section {
+        background: var(--deep);
+      }
+      .gallery-tabs {
+        display: flex;
+        gap: 4px;
+        margin-top: 48px;
+        margin-bottom: 32px;
+      }
+      .gallery-tab {
+        padding: 10px 24px;
+        background: transparent;
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        color: var(--gray);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .gallery-tab.active,
+      .gallery-tab:hover {
+        background: var(--gold);
+        color: var(--navy);
+        border-color: var(--gold);
+        font-weight: 600;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3px;
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        aspect-ratio: 4/3;
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+      .gallery-item .gallery-bg {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .gallery-item:hover .gallery-bg {
+        transform: scale(1.06);
+      }
+      .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(10, 22, 40, 0.9) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 20px;
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+      .gallery-caption {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--white);
+        letter-spacing: 0.5px;
+      }
+      .gallery-cat {
+        font-size: 10px;
+        color: var(--gold);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .gallery-emoji {
+        font-size: 52px;
+      }
+      .gallery-label {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 18px;
+        letter-spacing: 3px;
+        color: rgba(255, 255, 255, 0.4);
+        text-align: center;
+      }
+
+      /* EVENT COLORS */
+      .ev-1 {
+        background: linear-gradient(135deg, #1a0a3d 0%, #2d1260 100%);
+      }
+      .ev-2 {
+        background: linear-gradient(135deg, #0a1a2e 0%, #0d2d4a 100%);
+      }
+      .ev-3 {
+        background: linear-gradient(135deg, #1a0f00 0%, #3d2200 100%);
+      }
+      .ev-4 {
+        background: linear-gradient(135deg, #001a1a 0%, #003d3d 100%);
+      }
+      .ev-5 {
+        background: linear-gradient(135deg, #1a1a00 0%, #3d3d00 100%);
+      }
+      .ev-6 {
+        background: linear-gradient(135deg, #1a000f 0%, #3d0020 100%);
+      }
+
+      /* CLIENTS */
+      .clients-section {
+        text-align: center;
+      }
+      .client-logos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        flex-wrap: wrap;
+        margin-top: 60px;
+      }
+      .client-logo {
+        padding: 30px 44px;
+        border: 1px solid rgba(201, 168, 76, 0.08);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 3px;
+        color: rgba(248, 245, 239, 0.25);
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .client-logo:hover {
+        color: var(--gold);
+        background: rgba(201, 168, 76, 0.05);
+        border-color: rgba(201, 168, 76, 0.3);
+      }
+      .cl-sub {
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        display: block;
+        margin-top: 4px;
+      }
+
+      /* WHY US */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        margin-top: 60px;
+      }
+      .why-card {
+        padding: 44px 32px;
+        background: rgba(13, 31, 60, 0.5);
+        border: 1px solid rgba(201, 168, 76, 0.08);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .why-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width 0.4s;
+      }
+      .why-card:hover::after {
+        width: 100%;
+      }
+      .why-card:hover {
+        background: rgba(201, 168, 76, 0.04);
+      }
+      .why-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 64px;
+        color: rgba(201, 168, 76, 0.1);
+        line-height: 1;
+        margin-bottom: 14px;
+      }
+      .why-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+      .why-text {
+        font-size: 13px;
+        color: var(--gray);
+        line-height: 1.75;
+      }
+
+      /* CONTACT */
+      .contact-section {
+        background: linear-gradient(
+          135deg,
+          var(--deep) 0%,
+          rgba(10, 22, 40, 1) 100%
+        );
+        position: relative;
+      }
+      .contact-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 70% 50%,
+          rgba(201, 168, 76, 0.08) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: start;
+        margin-top: 60px;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .contact-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .contact-icon {
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        color: var(--gold);
+      }
+      .contact-label {
+        font-size: 11px;
+        color: var(--gray);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .contact-value {
+        font-size: 15px;
+        color: var(--white);
+        margin-top: 4px;
+      }
+      .contact-value a {
+        color: var(--white);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .contact-value a:hover {
+        color: var(--gold);
+      }
+
+      /* MAP */
+      .map-wrapper {
+        margin-top: 28px;
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        overflow: hidden;
+        position: relative;
+      }
+      .map-wrapper::before {
+        content: "WEST DELHI LOCATION";
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+        background: var(--gold);
+        color: var(--navy);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        padding: 4px 12px;
+      }
+      .map-wrapper iframe {
+        display: block;
+        width: 100%;
+        height: 220px;
+        border: none;
+        filter: invert(90%) hue-rotate(180deg) saturate(0.5);
+      }
+
+      /* FORM */
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form-field label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gray);
+      }
+      .form-field input,
+      .form-field textarea,
+      .form-field select {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        color: var(--white);
+        padding: 13px 16px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.3s;
+        resize: none;
+      }
+      .form-field input:focus,
+      .form-field textarea:focus,
+      .form-field select:focus {
+        border-color: var(--gold);
+      }
+      .form-field select option {
+        background: var(--deep);
+      }
+      .form-submit {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 15px;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        margin-top: 6px;
+      }
+      .form-submit:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+      }
+
+      /* FOOTER */
+      footer {
+        background: rgba(5, 12, 25, 1);
+        padding: 50px 60px;
+        border-top: 1px solid rgba(201, 168, 76, 0.12);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .footer-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        letter-spacing: 4px;
+        color: var(--gold);
+      }
+      .footer-logo span {
+        color: var(--white);
+      }
+      .footer-tagline {
+        font-size: 11px;
+        color: var(--gray);
+        margin-top: 4px;
+        letter-spacing: 1px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 28px;
+      }
+      .footer-links a {
+        color: var(--gray);
+        text-decoration: none;
+        font-size: 12px;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-copy {
+        font-size: 11px;
+        color: rgba(138, 155, 181, 0.5);
+      }
+
+      /* WHATSAPP BUTTON */
+      .wa-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #25d366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 24px rgba(37, 211, 102, 0.5);
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s;
+        animation: waBounce 2s ease infinite;
+      }
+      .wa-btn:hover {
+        transform: scale(1.12);
+        box-shadow: 0 8px 32px rgba(37, 211, 102, 0.7);
+      }
+      .wa-btn svg {
+        width: 32px;
+        height: 32px;
+        fill: white;
+      }
+      .wa-tooltip {
+        position: absolute;
+        right: 70px;
+        background: var(--deep);
+        color: var(--white);
+        padding: 8px 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        white-space: nowrap;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .wa-tooltip::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+        border-right: none;
+        border-left-color: rgba(201, 168, 76, 0.3);
+      }
+      .wa-btn:hover .wa-tooltip {
+        opacity: 1;
+      }
+      @keyframes waBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* SCROLL REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: all 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        nav {
+          padding: 14px 18px;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .nav-menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          display: none;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 14px;
+          padding: 16px 18px 18px;
+          background: rgba(10, 22, 40, 0.98);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+          max-height: calc(100vh - 72px);
+          overflow-y: auto;
+        }
+        nav.open .nav-menu {
+          display: flex;
+        }
+        .nav-links {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .nav-links a {
+          font-size: 13px;
+        }
+        .nav-cta {
+          width: 100%;
+        }
+
+        section {
+          padding: 70px 18px;
+        }
+        .hero {
+          padding: 120px 18px 60px;
+        }
+        .hero-stats {
+          flex-wrap: wrap;
+          gap: 28px;
+        }
+        .hero-orb {
+          width: 420px;
+          height: 420px;
+          right: -260px;
+        }
+
+        .tenders-grid {
+          grid-template-columns: 1fr;
+        }
+        .services-layout {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .services-visual {
+          height: 360px;
+        }
+        .circle-1 {
+          width: 320px;
+          height: 320px;
+          top: 20px;
+          left: 20px;
+        }
+        .circle-2 {
+          width: 240px;
+          height: 240px;
+          top: 60px;
+          left: 60px;
+        }
+        .circle-3 {
+          width: 170px;
+          height: 170px;
+          top: 95px;
+          left: 95px;
+        }
+        .circle-center {
+          width: 92px;
+          height: 92px;
+          top: 134px;
+          left: 134px;
+          font-size: 12px;
+        }
+
+        .gallery-tabs {
+          flex-wrap: wrap;
+        }
+        .gallery-tab {
+          flex: 1 1 auto;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-item.wide {
+          grid-column: auto;
+        }
+
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        footer {
+          padding: 40px 18px;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .footer-links {
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+
+        .wa-btn {
+          width: 54px;
+          height: 54px;
+          right: 18px;
+          bottom: 18px;
+        }
+        .wa-tooltip {
+          display: none;
+        }
+      }
+
+      @media (max-width: 520px) {
+        nav {
+          padding: 12px 14px;
+        }
+        .nav-logo {
+          font-size: 22px;
+          letter-spacing: 2px;
+        }
+        .hero-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          text-align: center;
+        }
+        .hero-stats {
+          gap: 18px;
+        }
+        .client-logo {
+          padding: 20px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a
+      class="wa-btn"
+      href="https://wa.me/918700996353?text=Hello%20SDM%20Innovation%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+      target="_blank"
+      rel="noopener"
+    >
+      <div class="wa-tooltip">Chat with us on WhatsApp</div>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#">SDM <span>INNOVATION</span></a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#tenders">Tenders</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Events</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button
+          class="nav-cta"
+          onclick="
+            document
+              .getElementById('contact')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Get In Touch
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-badge">
+        Trusted Government Tender Partner · West Delhi
+      </div>
+      <h1>Where <em>Innovation</em><br />Meets Government<br />Excellence</h1>
+      <p class="hero-sub">
+        SDM Innovation Pvt Ltd — your strategic partner for government tenders,
+        corporate branding, and high-impact event management across India.
+      </p>
+      <div class="hero-actions">
+        <button
+          class="btn-primary"
+          onclick="
+            document
+              .getElementById('tenders')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Explore Our Work
+        </button>
+        <button
+          class="btn-outline"
+          onclick="window.open('https://wa.me/918700996353', '_blank')"
+        >
+          WhatsApp Us
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Tenders Managed</div>
+        </div>
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Govt. Bodies Served</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-bar">
+      <div class="marquee-inner">
+        <span class="marquee-item">IOCL</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">NCDC</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">WDRA</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">CDAC</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">GOVERNMENT TENDERS</span
+        ><span class="marquee-dot">◆</span>
+        <span class="marquee-item">BRANDING</span
+        ><span class="marquee-dot">◆</span>
+        <span class="marquee-item">EVENT MANAGEMENT</span
+        ><span class="marquee-dot">◆</span>
+        <span class="marquee-item">IOCL</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">NCDC</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">WDRA</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">CDAC</span><span class="marquee-dot">◆</span>
+        <span class="marquee-item">GOVERNMENT TENDERS</span
+        ><span class="marquee-dot">◆</span>
+        <span class="marquee-item">BRANDING</span
+        ><span class="marquee-dot">◆</span>
+        <span class="marquee-item">EVENT MANAGEMENT</span
+        ><span class="marquee-dot">◆</span>
+      </div>
+    </div>
+
+    <!-- TENDERS -->
+    <section class="tenders-section" id="tenders">
+      <div class="section-tag reveal">Government Tender Portfolio</div>
+      <h2 class="section-title reveal">
+        Navigating <em>Government</em><br />Procurement with Precision
+      </h2>
+      <div class="tenders-grid reveal">
+        <div class="tender-card">
+          <div class="tender-abbr">IOCL</div>
+          <div class="tender-name">Indian Oil Corporation Ltd</div>
+          <div class="tender-desc">
+            Comprehensive tender management for India's largest commercial
+            enterprise — from documentation to delivery. We handle procurement,
+            compliance, and execution end-to-end.
+          </div>
+          <span class="tender-tag">Petroleum & Energy</span>
+        </div>
+        <div class="tender-card">
+          <div class="tender-abbr">NCDC</div>
+          <div class="tender-name">
+            National Cooperative Development Corporation
+          </div>
+          <div class="tender-desc">
+            Strategic partnership for NCDC tenders focused on cooperative
+            development, infrastructure, and rural upliftment projects across
+            India.
+          </div>
+          <span class="tender-tag">Cooperative Development</span>
+        </div>
+        <div class="tender-card">
+          <div class="tender-abbr">WDRA</div>
+          <div class="tender-name">
+            Warehousing Development & Regulatory Authority
+          </div>
+          <div class="tender-desc">
+            Specialized tender expertise for India's warehousing sector
+            regulator — ensuring compliant, efficient, and impactful project
+            execution.
+          </div>
+          <span class="tender-tag">Warehousing & Logistics</span>
+        </div>
+        <div class="tender-card">
+          <div class="tender-abbr">CDAC</div>
+          <div class="tender-name">
+            Centre for Development of Advanced Computing
+          </div>
+          <div class="tender-desc">
+            Technology-driven tender solutions for India's premier R&D
+            organization in advanced computing, digital services, and IT
+            infrastructure.
+          </div>
+          <span class="tender-tag">Technology & Computing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-tag reveal">What We Do</div>
+      <h2 class="section-title reveal">
+        Full-Spectrum <em>Services</em><br />for Your Growth
+      </h2>
+      <div class="services-layout">
+        <div class="services-visual reveal">
+          <div class="services-circle circle-1">
+            <div
+              class="orbit-dot"
+              style="top: -5px; left: 50%; margin-left: -5px"
+            ></div>
+          </div>
+          <div class="services-circle circle-2">
+            <div
+              class="orbit-dot"
+              style="bottom: -5px; left: 50%; margin-left: -5px"
+            ></div>
+          </div>
+          <div class="services-circle circle-3">
+            <div
+              class="orbit-dot"
+              style="top: 50%; margin-top: -5px; right: -5px"
+            ></div>
+          </div>
+          <div class="circle-center">SDM<br />INNOVATION</div>
+        </div>
+        <div class="service-list reveal">
+          <div class="service-item">
+            <div class="service-icon">📋</div>
+            <div>
+              <div class="service-title">Government Tender Management</div>
+              <div class="service-desc">
+                End-to-end handling — bid preparation, documentation,
+                compliance, and submission across central & state PSUs.
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">🎨</div>
+            <div>
+              <div class="service-title">Corporate Branding</div>
+              <div class="service-desc">
+                Brand identity, visual design, print materials, signage, and
+                digital presence that positions your organization powerfully.
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">🎪</div>
+            <div>
+              <div class="service-title">Event Management</div>
+              <div class="service-desc">
+                Flawless execution of corporate events, government functions,
+                conferences, exhibitions, and award ceremonies.
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">📊</div>
+            <div>
+              <div class="service-title">Procurement Consulting</div>
+              <div class="service-desc">
+                Expert advisory on GeM portal, GFR compliance, tender strategy,
+                and public procurement regulations.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-tag reveal">Our Work</div>
+      <h2 class="section-title reveal">
+        Events & <em>Branding</em><br />Showcase
+      </h2>
+
+      <div class="gallery-tabs reveal">
+        <button class="gallery-tab active" onclick="filterGallery('all', this)">
+          All Events
+        </button>
+        <button class="gallery-tab" onclick="filterGallery('corporate', this)">
+          Corporate
+        </button>
+        <button class="gallery-tab" onclick="filterGallery('government', this)">
+          Government
+        </button>
+        <button class="gallery-tab" onclick="filterGallery('branding', this)">
+          Branding
+        </button>
+        <button class="gallery-tab" onclick="filterGallery('exhibition', this)">
+          Exhibition
+        </button>
+      </div>
+
+      <div class="gallery-grid reveal" id="galleryGrid">
+        <div class="gallery-item wide" data-cat="government">
+          <div class="gallery-bg ev-1">
+            <div class="gallery-emoji">🏛️</div>
+            <div class="gallery-label">IOCL Annual Summit</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Government · 2024</div>
+              <div class="gallery-caption">
+                IOCL Annual Stakeholder Summit, New Delhi
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="branding">
+          <div class="gallery-bg ev-2">
+            <div class="gallery-emoji">🎨</div>
+            <div class="gallery-label">Brand Launch</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Branding · 2024</div>
+              <div class="gallery-caption">CDAC Corporate Identity Refresh</div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="corporate">
+          <div class="gallery-bg ev-3">
+            <div class="gallery-emoji">🤝</div>
+            <div class="gallery-label">Corporate Meet</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Corporate · 2024</div>
+              <div class="gallery-caption">NCDC Leadership Conclave</div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="exhibition">
+          <div class="gallery-bg ev-4">
+            <div class="gallery-emoji">🏢</div>
+            <div class="gallery-label">Expo Stall</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Exhibition · 2023</div>
+              <div class="gallery-caption">
+                India Warehouse Expo Stall Design
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item wide" data-cat="government">
+          <div class="gallery-bg ev-5">
+            <div class="gallery-emoji">🎤</div>
+            <div class="gallery-label">WDRA Conference</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Government · 2023</div>
+              <div class="gallery-caption">
+                WDRA National Awareness Conference
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="branding">
+          <div class="gallery-bg ev-6">
+            <div class="gallery-emoji">🖼️</div>
+            <div class="gallery-label">Print Campaign</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="gallery-cat">Branding · 2023</div>
+              <div class="gallery-caption">360° Print & Outdoor Campaign</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="clients-section" id="clients">
+      <div class="section-tag reveal" style="justify-content: center">
+        Trusted By
+      </div>
+      <h2 class="section-title reveal" style="margin: 0 auto">
+        Our <em>Government</em> Partners
+      </h2>
+      <div class="client-logos reveal">
+        <div class="client-logo">
+          IOCL<span class="cl-sub">Indian Oil Corporation</span>
+        </div>
+        <div class="client-logo">
+          NCDC<span class="cl-sub">Natl Cooperative Dev Corp</span>
+        </div>
+        <div class="client-logo">
+          WDRA<span class="cl-sub">Warehousing Dev & Reg Auth</span>
+        </div>
+        <div class="client-logo">
+          CDAC<span class="cl-sub">Centre for Adv Computing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why-us" style="background: var(--deep)">
+      <div class="section-tag reveal">Our Advantage</div>
+      <h2 class="section-title reveal">
+        Why Choose<br /><em>SDM Innovation</em>
+      </h2>
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <div class="why-title">Deep Government Expertise</div>
+          <div class="why-text">
+            Years of specialized experience navigating the complex landscape of
+            government procurement, compliance frameworks, and public sector
+            operations.
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <div class="why-title">End-to-End Execution</div>
+          <div class="why-text">
+            From initial tender identification to final delivery, we manage the
+            entire lifecycle — so you can focus on your core business.
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <div class="why-title">Proven Track Record</div>
+          <div class="why-text">
+            Successfully executed tenders for IOCL, NCDC, WDRA, and CDAC with
+            consistent quality and reliability.
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <div class="why-title">Integrated Service Model</div>
+          <div class="why-text">
+            Unique capability combining tender management with branding and
+            events — delivering cohesive results under one roof.
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">05</div>
+          <div class="why-title">Transparent Operations</div>
+          <div class="why-text">
+            Complete transparency at every stage. Regular reporting, clear
+            communication, and zero hidden processes.
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">06</div>
+          <div class="why-title">Pan-India Reach</div>
+          <div class="why-text">
+            Operational presence and network across India, enabling us to serve
+            government clients in any state or territory.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="section-tag reveal">Get In Touch</div>
+      <h2 class="section-title reveal">
+        Let's Build Something<br /><em>Extraordinary</em>
+      </h2>
+
+      <div class="contact-grid reveal">
+        <div>
+          <div class="contact-info">
+            <p
+              style="
+                color: var(--gray);
+                font-size: 14px;
+                line-height: 1.8;
+                max-width: 400px;
+              "
+            >
+              Whether you have a government tender requirement, need powerful
+              branding, or want to execute a world-class event — we're ready to
+              partner with you.
+            </p>
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-label">Office Location</div>
+                <div class="contact-value">West Delhi, Delhi, India</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div>
+                <div class="contact-label">Email Us</div>
+                <div class="contact-value">
+                  <a href="mailto:sdminnovate786@gmail.com"
+                    >sdminnovate786@gmail.com</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-label">Call Us</div>
+                <div class="contact-value">
+                  <a href="tel:+918700996353">+91 87009 96353</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">💬</div>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value">
+                  <a href="https://wa.me/918700996353" target="_blank"
+                    >+91 87009 96353</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <div class="contact-label">Working Hours</div>
+                <div class="contact-value">Mon – Sat, 9:00 AM – 6:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GOOGLE MAP -->
+          <div class="map-wrapper" style="margin-top: 32px">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112086.71769615546!2d76.97152584863282!3d28.6449738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d053a53333333%3A0x4a8b82fde7e1e4d1!2sWest%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Your Name</label
+              ><input type="text" placeholder="Full Name" id="fname" />
+            </div>
+            <div class="form-field">
+              <label>Organization</label
+              ><input type="text" placeholder="Company / Dept." id="forg" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Email</label
+              ><input type="email" placeholder="you@example.com" id="femail" />
+            </div>
+            <div class="form-field">
+              <label>Phone</label
+              ><input type="tel" placeholder="+91 00000 00000" id="fphone" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Service Required</label>
+            <select id="fservice">
+              <option value="">Select a service...</option>
+              <option>Government Tender Management</option>
+              <option>IOCL Tender</option>
+              <option>NCDC Tender</option>
+              <option>WDRA Tender</option>
+              <option>CDAC Tender</option>
+              <option>Corporate Branding</option>
+              <option>Event Management</option>
+              <option>Procurement Consulting</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message</label
+            ><textarea
+              rows="5"
+              placeholder="Tell us about your requirement..."
+              id="fmsg"
+            ></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">
+            Send Enquiry →
+          </button>
+          <div
+            id="formMsg"
+            style="
+              display: none;
+              padding: 14px;
+              background: rgba(37, 211, 102, 0.1);
+              border: 1px solid rgba(37, 211, 102, 0.3);
+              color: #25d366;
+              font-size: 13px;
+              text-align: center;
+              letter-spacing: 1px;
+            "
+          >
+            ✅ THANK YOU! We'll contact you within 24 hours.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <div class="footer-logo">SDM <span>INNOVATION</span></div>
+        <div class="footer-tagline">
+          Empowering Excellence. Delivering Results.
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#tenders">Tenders</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Events</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 SDM Innovation Pvt Ltd · West Delhi · All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting)
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+          });
+        },
+        { threshold: 0.08 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // Nav scroll
+      window.addEventListener("scroll", () => {
+        document.querySelector("nav").style.borderBottomColor =
+          window.scrollY > 80
+            ? "rgba(201,168,76,0.2)"
+            : "rgba(201,168,76,0.12)";
+      });
+
+      const navEl = document.querySelector("nav");
+      const navToggle = document.querySelector(".nav-toggle");
+      const navMenu = document.querySelector(".nav-menu");
+      if (navEl && navToggle && navMenu) {
+        const closeNav = () => {
+          navEl.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        };
+
+        const toggleNav = () => {
+          const isOpen = navEl.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          document.body.style.overflow = isOpen ? "hidden" : "";
+        };
+
+        navToggle.addEventListener("click", toggleNav);
+        navMenu.addEventListener("click", (e) => {
+          const target = e.target;
+          if (!target) return;
+          if (target.closest("a") || target.closest("button.nav-cta"))
+            closeNav();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeNav();
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 980) closeNav();
+        });
+      }
+
+      // Counter animation
+      function animateCounters() {
+        document.querySelectorAll(".stat-num").forEach((el) => {
+          const raw = el.textContent;
+          const target = parseInt(raw);
+          if (isNaN(target)) return;
+          const suffix = raw.replace(/[0-9]/g, "");
+          let count = 0;
+          const step = target / 40;
+          const interval = setInterval(() => {
+            count = Math.min(count + step, target);
+            el.textContent = Math.floor(count) + suffix;
+            if (count >= target) clearInterval(interval);
+          }, 40);
+        });
+      }
+      const statsObs = new IntersectionObserver(
+        (e) => {
+          if (e[0].isIntersecting) {
+            animateCounters();
+            statsObs.disconnect();
+          }
+        },
+        { threshold: 0.5 },
+      );
+      statsObs.observe(document.querySelector(".hero-stats"));
+
+      // Gallery filter
+      function filterGallery(cat, btn) {
+        document
+          .querySelectorAll(".gallery-tab")
+          .forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".gallery-item").forEach((item) => {
+          if (cat === "all" || item.dataset.cat === cat) {
+            item.style.display = "";
+            item.style.animation = "fadeUp 0.4s ease both";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+
+      // Form submit
+      function submitForm() {
+        const name = document.getElementById("fname").value.trim();
+        const email = document.getElementById("femail").value.trim();
+        const service = document.getElementById("fservice").value;
+        const msg = document.getElementById("fmsg").value.trim();
+        if (!name || !email) {
+          alert("Please fill in your name and email.");
+          return;
+        }
+        // Build WhatsApp message
+        const waMsg = encodeURIComponent(
+          `Hello SDM Innovation!\n\nName: ${name}\nService: ${service || "General Enquiry"}\nMessage: ${msg}`,
+        );
+        window.open(`https://wa.me/918700996353?text=${waMsg}`, "_blank");
+        document.getElementById("formMsg").style.display = "block";
+        document.getElementById("fname").value = "";
+        document.getElementById("forg").value = "";
+        document.getElementById("femail").value = "";
+        document.getElementById("fphone").value = "";
+        document.getElementById("fservice").value = "";
+        document.getElementById("fmsg").value = "";
+      }
+    </script>
+  </body>
 </html>
